@@ -21,7 +21,7 @@ export function CreativeTemplate({ data }: { data: ResumeData }) {
 
   return (
     <div
-      className="resume-document bg-[#fafafa] text-slate-800 font-sans leading-relaxed text-[13px] shadow-sm min-h-[1050px] w-full max-w-[800px] mx-auto box-border overflow-hidden rounded-xl border border-slate-200"
+      className="resume-document mx-auto box-border w-[794px] min-h-[1123px] max-w-[794px] overflow-hidden border border-slate-200 bg-[#fafafa] font-sans text-[11pt] leading-relaxed text-slate-800 shadow-sm"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* Top Banner */}

@@ -31,8 +31,8 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
 
   return (
     <section className="bg-[#f7f9fc] px-3 py-6 sm:px-4 sm:py-8">
-      <div className="mx-auto grid max-w-[1180px] gap-5 lg:grid-cols-[1fr_360px]">
-        <article className="rounded-xl border border-[#e5e7eb] bg-white p-4 shadow-[0_1px_2px_rgba(17,24,39,0.05)] sm:p-6 md:p-8">
+      <div className="mx-auto grid min-w-0 max-w-[1180px] gap-5 lg:grid-cols-[1fr_360px]">
+        <article className="min-w-0 rounded-xl border border-[#e5e7eb] bg-white p-4 shadow-[0_1px_2px_rgba(17,24,39,0.05)] sm:p-6 md:p-8">
           <p className="text-xs text-[#64748b]">
             <Link href="/training" className="hover:text-[#0f5daa]">
               Training
@@ -125,7 +125,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             <p className="mt-1 flex items-center gap-2"><Mail size={14} /> <a href="mailto:Hr@asianhawksmanpower.com" className="hover:text-[#0f5daa]">Hr@asianhawksmanpower.com</a></p>
           </div>
         </article>
-        <aside className="h-fit rounded-xl border border-[#e5e7eb] bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.05)] lg:sticky lg:top-24">
+        <aside className="h-fit min-w-0 rounded-xl border border-[#e5e7eb] bg-white p-4 shadow-[0_1px_2px_rgba(17,24,39,0.05)] sm:p-5 lg:sticky lg:top-24">
           <CoursePurchaseSection course={course} />
           <h2 className="text-base font-bold text-[#111827]">Enquire to enrol</h2>
           <p className="mb-4 mt-1 text-xs text-[#64748b]">No login needed. HR will confirm batch and fee details.</p>

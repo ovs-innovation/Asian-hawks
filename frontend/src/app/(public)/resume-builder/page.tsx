@@ -3,8 +3,6 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useSelector } from "react-redux";
-import type { RootState } from "@/store";
 import {
   Sparkles,
   CheckCircle2,
@@ -24,16 +22,10 @@ const ALL_TEMPLATES: TemplateId[] = ["ats", "modern", "minimal", "creative", "ex
 export default function ResumeBuilderLandingPage() {
   const router = useRouter();
   const [activeFilter, setActiveFilter] = useState<string>("all");
-  const user = useSelector((s: RootState) => s.auth.user);
-  const hydrated = useSelector((s: RootState) => s.auth.hydrated);
 
   const handleUseTemplate = (templateId: TemplateId) => {
-    const targetUrl = `/candidate/resume/builder?template=${templateId}`;
-    if (hydrated && user) {
-      router.push(targetUrl);
-    } else {
-      router.push(`/login?redirect=${encodeURIComponent(targetUrl)}`);
-    }
+    const targetUrl = `/resume-builder/edit?template=${templateId}`;
+    router.push(targetUrl);
   };
 
   const filteredTemplates = useMemo(() => {
@@ -53,12 +45,23 @@ export default function ResumeBuilderLandingPage() {
           </div>
 
           <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-5xl lg:text-6xl leading-tight">
-            Choose Your <span className="text-[#0f5daa]">Resume Template</span>
+            Build a complete <span className="text-[#0f5daa]">ATS resume</span>
           </h1>
 
           <p className="mx-auto max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed">
-            Choose a professionally designed template and create an ATS-friendly resume in minutes.
+            Add your details step by step — contact, summary, education, experience, skills — then download an A4 PDF.
           </p>
+
+          <div className="pt-2">
+            <Button
+              type="button"
+              onClick={() => router.push("/resume-builder/edit?template=ats")}
+              className="h-12 rounded-xl bg-[#0f5daa] px-8 text-[15px] font-bold text-white hover:bg-[#0c4d8c]"
+            >
+              Create resume now
+              <ArrowRight size={18} className="ml-2" />
+            </Button>
+          </div>
 
           {/* Value Badges */}
           <div className="pt-2 flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-slate-500">

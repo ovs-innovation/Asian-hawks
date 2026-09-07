@@ -6,7 +6,8 @@ import { Download, LayoutTemplate, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TemplateRenderer } from "./templates/template-renderer";
 import { TEMPLATES_META, type ResumeData, type TemplateId } from "@/types/resume";
-import { printResume } from "@/lib/pdf-export";
+import { downloadResumePdf } from "@/lib/pdf-export";
+import { ScaledA4 } from "./scaled-a4";
 
 export function ResumePreview({
   resume,
@@ -18,10 +19,7 @@ export function ResumePreview({
   const activeMeta = TEMPLATES_META[resume.template] || TEMPLATES_META.ats;
 
   const handleDownload = () => {
-    const name = resume.personalInfo?.fullName
-      ? `${resume.personalInfo.fullName.replace(/\s+/g, "_")}_Resume`
-      : "Asian_Hawks_Resume";
-    printResume(name);
+    void downloadResumePdf({ ...resume, template: "ats" });
   };
 
   return (
@@ -60,9 +58,11 @@ export function ResumePreview({
       </div>
 
       {/* Printable Preview Area */}
-      <div className="flex-1 overflow-y-auto rounded-2xl bg-slate-100/90 p-3 sm:p-6 border border-slate-200/80 shadow-inner flex justify-center">
-        <div id="resume-print-area" className="w-full flex justify-center">
-          <TemplateRenderer data={resume} />
+      <div className="flex-1 overflow-auto rounded-2xl border border-slate-200/80 bg-[#e8edf4] p-4 sm:p-6">
+        <div id="resume-print-area">
+          <ScaledA4>
+            <TemplateRenderer data={resume} />
+          </ScaledA4>
         </div>
       </div>
     </div>

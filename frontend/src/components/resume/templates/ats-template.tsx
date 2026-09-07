@@ -29,7 +29,7 @@ export function AtsTemplate({ data }: { data: ResumeData }) {
 
   return (
     <div
-      className="resume-document bg-white text-black font-sans leading-relaxed text-[13px] p-8 sm:p-12 shadow-sm min-h-[1050px] w-full max-w-[800px] mx-auto box-border"
+      className="resume-document mx-auto box-border w-[794px] min-h-[1123px] max-w-[794px] bg-white p-12 font-sans text-[13px] leading-relaxed text-black shadow-sm"
       style={{ fontFamily: "'Inter', Arial, sans-serif" }}
     >
       {/* Header */}
@@ -67,7 +67,7 @@ export function AtsTemplate({ data }: { data: ResumeData }) {
       {data.summary && (
         <section className="mt-5">
           <h2 className="text-xs font-bold uppercase tracking-widest border-b border-black pb-0.5 text-black">
-            Professional Summary
+            Summary
           </h2>
           <p className="mt-2 text-xs text-neutral-800 leading-normal text-justify">
             {data.summary}
@@ -79,7 +79,7 @@ export function AtsTemplate({ data }: { data: ResumeData }) {
       {hasSkills && (
         <section className="mt-5">
           <h2 className="text-xs font-bold uppercase tracking-widest border-b border-black pb-0.5 text-black">
-            Core Competencies & Skills
+            Skills
           </h2>
           <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-xs text-neutral-800">
             {data.skills.map((skill, idx) => (
@@ -96,7 +96,7 @@ export function AtsTemplate({ data }: { data: ResumeData }) {
       {hasExp && (
         <section className="mt-5">
           <h2 className="text-xs font-bold uppercase tracking-widest border-b border-black pb-0.5 text-black">
-            Work Experience
+            Experience
           </h2>
           <div className="mt-3 space-y-4">
             {data.experience.map((exp, idx) => (
@@ -206,7 +206,7 @@ export function AtsTemplate({ data }: { data: ResumeData }) {
       {hasAch && (
         <section className="mt-5">
           <h2 className="text-xs font-bold uppercase tracking-widest border-b border-black pb-0.5 text-black">
-            Awards & Key Achievements
+            Awards
           </h2>
           <div className="mt-3 space-y-2">
             {data.achievements.map((ach, idx) => (
@@ -226,7 +226,7 @@ export function AtsTemplate({ data }: { data: ResumeData }) {
 
       {/* Certifications & Languages */}
       {(hasCerts || hasLangs) && (
-        <section className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <section className="mt-5">
           {hasCerts && (
             <div>
               <h2 className="text-xs font-bold uppercase tracking-widest border-b border-black pb-0.5 text-black">
@@ -245,26 +245,23 @@ export function AtsTemplate({ data }: { data: ResumeData }) {
           )}
 
           {hasLangs && (
-            <div>
+            <div className={hasCerts ? "mt-5" : ""}>
               <h2 className="text-xs font-bold uppercase tracking-widest border-b border-black pb-0.5 text-black">
                 Languages
               </h2>
-              <div className="mt-2 flex flex-wrap gap-2 text-xs text-neutral-800">
-                {data.languages.map((l, idx) => {
-                  const name = typeof l === "string" ? l : l.language || "";
-                  const prof =
-                    typeof l === "object" && l.proficiency && l.proficiency !== "Proficient"
-                      ? ` (${l.proficiency})`
-                      : "";
-                  return (
-                    <span key={idx}>
-                      <strong className="font-semibold">{name}</strong>
-                      {prof}
-                      {idx < data.languages.length - 1 ? " •" : ""}
-                    </span>
-                  );
-                })}
-              </div>
+              <p className="mt-2 text-xs text-neutral-800">
+                {data.languages
+                  .map((l) => {
+                    const name = typeof l === "string" ? l : l.language || "";
+                    const prof =
+                      typeof l === "object" && l.proficiency && l.proficiency !== "Proficient"
+                        ? ` (${l.proficiency})`
+                        : "";
+                    return `${name}${prof}`;
+                  })
+                  .filter(Boolean)
+                  .join(" • ")}
+              </p>
             </div>
           )}
         </section>

@@ -29,7 +29,7 @@ export function ExecutiveTemplate({ data }: { data: ResumeData }) {
 
   return (
     <div
-      className="resume-document bg-white text-[#1a1f2c] font-serif leading-relaxed text-[13px] p-8 sm:p-12 shadow-sm min-h-[1050px] w-full max-w-[800px] mx-auto box-border"
+      className="resume-document mx-auto box-border w-[794px] min-h-[1123px] max-w-[794px] bg-white p-12 font-serif text-[13px] leading-relaxed text-[#1a1f2c] shadow-sm"
       style={{ fontFamily: "'Georgia', 'Cambria', serif" }}
     >
       {/* Formal Header */}

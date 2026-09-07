@@ -23,7 +23,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { TEMPLATES_META, type ResumeData } from "@/types/resume";
-import { printResume } from "@/lib/pdf-export";
+import { downloadResumePdf } from "@/lib/pdf-export";
 import { TemplateRenderer } from "@/components/resume/templates/template-renderer";
 import { UploadResumeModal } from "@/components/resume/upload-resume-modal";
 import { timeAgo } from "@/lib/utils";
@@ -52,10 +52,7 @@ export default function CandidateResumeDashboard() {
 
   const handleDownload = () => {
     if (!resume) return;
-    const name = resume.personalInfo?.fullName
-      ? `${resume.personalInfo.fullName.replace(/\s+/g, "_")}_Resume`
-      : "Asian_Hawks_Resume";
-    printResume(name);
+    void downloadResumePdf({ ...resume, template: "ats" });
   };
 
   if (loading) {

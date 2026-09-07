@@ -53,8 +53,8 @@ function ScaledTemplateModalContent({
         const availW = Math.max(200, clientWidth - padX);
         const availH = Math.max(200, clientHeight - padY);
 
-        const scaleW = availW / 800;
-        const scaleH = availH / 1130;
+        const scaleW = availW / 794;
+        const scaleH = availH / 1123;
         const fitScale = Math.min(scaleW, scaleH);
 
         setScale(Math.max(0.15, fitScale));
@@ -148,15 +148,15 @@ function ScaledTemplateModalContent({
         {fitMode === "fit" ? (
           <div
             style={{
-              width: `${800 * scale}px`,
-              height: `${1130 * scale}px`,
+              width: `${794 * scale}px`,
+              height: `${1123 * scale}px`,
               position: "relative",
             }}
           >
             <div
               style={{
-                width: "800px",
-                minHeight: "1130px",
+                width: "794px",
+                minHeight: "1123px",
                 transform: `scale(${scale})`,
                 transformOrigin: "top left",
                 position: "absolute",

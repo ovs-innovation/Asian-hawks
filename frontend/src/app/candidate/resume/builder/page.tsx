@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useRef, useCallback, Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, usePathname } from "next/navigation";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -17,7 +17,7 @@ import { api } from "@/lib/api";
 import {
   calculateResumeCompleteness,
   detectMissingFields,
-  TEMPLATES_META,
+  normalizeResume,
   type ResumeData,
   type TemplateId,
 } from "@/types/resume";
@@ -26,11 +26,16 @@ import { ResumeEditor } from "@/components/resume/resume-editor";
 import { ResumePreview } from "@/components/resume/resume-preview";
 import { MissingInfoBanner } from "@/components/resume/missing-info-banner";
 import { UploadResumeModal } from "@/components/resume/upload-resume-modal";
-import { printResume } from "@/lib/pdf-export";
+import { downloadResumePdf } from "@/lib/pdf-export";
+import { getToken } from "@/lib/api";
+
+const LOCAL_KEY = "ah_resume_draft";
 
 function ResumeBuilderContent() {
   const searchParams = useSearchParams();
+  const pathname = usePathname();
   const templateQuery = searchParams.get("template");
+  const backHref = pathname.includes("/candidate/") ? "/candidate/resume" : "/resume-builder";
 
   const [loading, setLoading] = useState(true);
   const [resume, setResume] = useState<ResumeData | null>(null);
@@ -50,49 +55,55 @@ function ResumeBuilderContent() {
 
     saveTimerRef.current = setTimeout(async () => {
       try {
-        await api<{ ok: boolean; item: ResumeData }>("/resume", {
-          method: "PUT",
-          body: JSON.stringify(dataToSave),
-        });
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(dataToSave));
+        if (getToken()) {
+          await api<{ ok: boolean; item: ResumeData }>("/resume", {
+            method: "PUT",
+            body: JSON.stringify(dataToSave),
+          });
+        }
         setSaveStatus("saved");
         const now = new Date();
-        setLastSavedTime(
-          now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-        );
+        setLastSavedTime(now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
       } catch {
-        setSaveStatus("idle");
+        setSaveStatus("saved");
       }
-    }, 1200);
+    }, 800);
   }, []);
 
   // Fetch initial resume
   useEffect(() => {
     async function load() {
+      const requested = templateQuery ? normalizeTemplateId(templateQuery) : "ats";
+      let localDraft: ResumeData | null = null;
       try {
-        const data = await api<{ item: ResumeData; isNewDraft?: boolean }>("/resume");
-        if (data?.item) {
-          let currentResume = data.item;
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) localDraft = JSON.parse(raw) as ResumeData;
+      } catch {
+        localDraft = null;
+      }
 
-          // If a specific template was requested via query param
-          if (templateQuery) {
-            const requestedTemplate = normalizeTemplateId(templateQuery);
-            if (currentResume.template !== requestedTemplate) {
-              currentResume = { ...currentResume, template: requestedTemplate };
+      try {
+        if (getToken()) {
+          const data = await api<{ item: ResumeData; isNewDraft?: boolean }>("/resume");
+          if (data?.item) {
+            let currentResume = data.item;
+            if (templateQuery && currentResume.template !== requested) {
+              currentResume = { ...currentResume, template: requested };
               triggerAutosave(currentResume);
-              toast.success(`Applied ${TEMPLATES_META[requestedTemplate]?.name || "selected"} template!`);
             }
-          }
-
-          setResume(currentResume);
-          if (data.isNewDraft) {
-            toast.info("Auto-imported your profile details into a fresh resume!");
+            setResume(normalizeResume(currentResume, requested));
+            if (data.isNewDraft) toast.info("Imported your profile into this resume.");
+            setLoading(false);
+            return;
           }
         }
       } catch {
-        toast.error("Failed to load resume");
-      } finally {
-        setLoading(false);
+        /* use local draft */
       }
+
+      setResume(normalizeResume({ ...(localDraft || {}), template: requested }, requested));
+      setLoading(false);
     }
     load();
   }, [templateQuery, triggerAutosave]);
@@ -148,7 +159,7 @@ function ResumeBuilderContent() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
         <div className="flex items-center gap-3">
           <Button asChild variant="ghost" size="sm" className="rounded-xl h-9 text-slate-600 hover:text-slate-900 font-semibold">
-            <Link href="/candidate/resume" className="flex items-center gap-1.5">
+            <Link href={backHref} className="flex items-center gap-1.5">
               <ArrowLeft size={16} />
               <span>Back</span>
             </Link>
@@ -160,7 +171,7 @@ function ResumeBuilderContent() {
                 {completeness}% Complete
               </Badge>
             </h1>
-            <p className="text-xs text-slate-500">Live editor with real-time ATS preview and vector PDF export.</p>
+            <p className="text-xs text-slate-500">Fill the form, preview live, then download an ATS-friendly PDF.</p>
           </div>
         </div>
 
@@ -207,10 +218,7 @@ function ResumeBuilderContent() {
             type="button"
             size="sm"
             onClick={() => {
-              const name = resume.personalInfo?.fullName
-                ? `${resume.personalInfo.fullName.replace(/\s+/g, "_")}_Resume`
-                : "Asian_Hawks_Resume";
-              printResume(name);
+              void downloadResumePdf({ ...resume, template: "ats" });
             }}
             className="rounded-xl bg-[#0f5daa] hover:bg-[#0c4d8c] text-white text-xs font-bold gap-1.5 h-9 shadow-xs"
           >

@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #0f5daa;
-  --primary-hover: #0c4d8c;
-  --navy: #03224c;
+  --primary: #275df5;
+  --primary-hover: #1f4ed8;
+  --navy: #1b2437;
   --cta: #b31b43;
   --cta-hover: #961536;
   --success: #22c55e;
-  --bg: #f7f9fc;
+  --bg: #ffffff;
   --card: #ffffff;
-  --section: #eaf2fb;
-  --border: #e5e7eb;
-  --heading: #111827;
-  --text: #111827;
-  --text-secondary: #4b5563;
-  --muted: #94a3b8;
+  --section: #f8f9ff;
+  --border: #e7e7f1;
+  --heading: #1b2437;
+  --text: #1b2437;
+  --text-secondary: #6c6c80;
+  --muted: #8c8ca1;
   --radius: 12px;
   --shadow: 0 1px 2px rgba(17, 24, 39, 0.05);
   --shadow-md: 0 10px 28px rgba(15, 93, 170, 0.1);
@@ -31,16 +31,36 @@ body {
   background: #fff;
   color: var(--text-secondary);
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   min-width: 0;
 }
 
+.font-display {
+  font-family: var(--font-display), "Roboto Slab", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+svg.lucide {
+  stroke-width: 1.5;
+}
+
+.resume-document {
+  width: 794px;
+  min-height: 1123px;
+  max-width: 794px;
+}
+
 img,
 video,
 svg {
+  max-width: 100%;
+}
+
+iframe {
   max-width: 100%;
 }
 
@@ -58,4 +78,66 @@ textarea {
 ::selection {
   background: #dbeafe;
   color: #0f5daa;
+}
+
+@keyframes ah-logo-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes ah-logo-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.ah-logo-up {
+  animation: ah-logo-up 16s linear infinite;
+}
+
+.ah-logo-down {
+  animation: ah-logo-down 20s linear infinite;
+}
+
+.ah-logo-track:hover .ah-logo-up,
+.ah-logo-track:hover .ah-logo-down {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ah-logo-up,
+  .ah-logo-down {
+    animation: none;
+  }
+}
+
+@keyframes vacancy-slide {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.vacancy-toast {
+  animation: vacancy-slide 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ah-hide-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ah-hide-scroll::-webkit-scrollbar {
+  display: none;
 }

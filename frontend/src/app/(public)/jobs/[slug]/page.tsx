@@ -38,7 +38,7 @@ export default function JobDetailPage() {
   return (
     <section className="bg-[#f7f9fc] px-3 py-6 sm:px-4 sm:py-8">
       <div className="mx-auto grid max-w-[1180px] gap-5 lg:grid-cols-[1fr_360px]">
-        <article className="rounded-xl border border-[#e5e7eb] bg-white p-4 shadow-[0_1px_2px_rgba(17,24,39,0.05)] sm:p-6 md:p-8">
+        <article className="order-2 min-w-0 rounded-xl border border-[#e5e7eb] bg-white p-4 shadow-[0_1px_2px_rgba(17,24,39,0.05)] sm:p-6 md:p-8 lg:order-1">
           <p className="text-xs text-[#64748b]">
             <Link href="/jobs" className="hover:text-[#0f5daa]">Jobs</Link> / {companyName}
           </p>
@@ -87,7 +87,7 @@ export default function JobDetailPage() {
             <p className="mt-1 flex items-start gap-2 break-all"><Mail size={14} className="mt-0.5 shrink-0" /> <a href="mailto:Hr@asianhawksmanpower.com" className="hover:text-[#0f5daa]">Hr@asianhawksmanpower.com</a></p>
           </div>
         </article>
-        <aside className="h-fit rounded-xl border border-[#e5e7eb] bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.05)] lg:sticky lg:top-24">
+        <aside className="order-1 h-fit min-w-0 rounded-xl border border-[#e5e7eb] bg-white p-4 shadow-[0_1px_2px_rgba(17,24,39,0.05)] sm:p-5 lg:sticky lg:top-24 lg:order-2">
           <h2 className="text-base font-bold text-[#111827]">Apply with resume</h2>
           <p className="mb-4 mt-1 text-xs text-[#64748b]">No login needed. Attach your CV and our HR team will review your application.</p>
           <ApplyForm jobTitle={job.title} jobSlug={job.slug} />

@@ -149,6 +149,51 @@ export const TEMPLATES_META: Record<
   },
 };
 
+export function createBlankResume(template: TemplateId = "ats"): ResumeData {
+  return {
+    personalInfo: {
+      fullName: "",
+      email: "",
+      phone: "",
+      location: "",
+      headline: "",
+    },
+    summary: "",
+    experience: [],
+    education: [],
+    skills: [],
+    projects: [],
+    certificates: [],
+    languages: [],
+    achievements: [],
+    isFresher: true,
+    template,
+    completeness: 0,
+    status: "draft",
+    source: "manual",
+  };
+}
+
+export function normalizeResume(raw: Partial<ResumeData> | null | undefined, template: TemplateId = "ats"): ResumeData {
+  const blank = createBlankResume(template);
+  if (!raw || typeof raw !== "object") return blank;
+  return {
+    ...blank,
+    ...raw,
+    template: raw.template || template,
+    personalInfo: { ...blank.personalInfo, ...(raw.personalInfo || {}) },
+    experience: Array.isArray(raw.experience) ? raw.experience : [],
+    education: Array.isArray(raw.education) ? raw.education : [],
+    skills: Array.isArray(raw.skills) ? raw.skills.filter(Boolean) : [],
+    projects: Array.isArray(raw.projects) ? raw.projects : [],
+    certificates: Array.isArray(raw.certificates) ? raw.certificates : [],
+    languages: Array.isArray(raw.languages) ? raw.languages : [],
+    achievements: Array.isArray(raw.achievements) ? raw.achievements : [],
+    isFresher: Boolean(raw.isFresher),
+    completeness: typeof raw.completeness === "number" ? raw.completeness : 0,
+  };
+}
+
 export function calculateResumeCompleteness(data: Partial<ResumeData>): number {
   let score = 0;
   const p = data.personalInfo || ({} as Partial<PersonalInfo>);

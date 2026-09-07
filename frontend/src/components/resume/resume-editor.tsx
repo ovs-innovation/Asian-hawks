@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   User,
   FileText,
@@ -30,6 +30,25 @@ import type {
   AchievementItem,
 } from "@/types/resume";
 
+const SKILL_SUGGESTIONS = [
+  "MS Excel",
+  "MS Office",
+  "Communication",
+  "Customer Service",
+  "Data Entry",
+  "Tally",
+  "Banking Operations",
+  "KYC",
+  "Sales",
+  "English",
+  "Hindi",
+  "Teamwork",
+  "Problem Solving",
+  "React",
+  "JavaScript",
+  "Python",
+];
+
 const SECTIONS = [
   { id: "personal", label: "Personal", icon: User },
   { id: "summary", label: "Summary", icon: FileText },
@@ -54,6 +73,34 @@ export function ResumeEditor({
   setActiveStep: (step: number) => void;
 }) {
   const [newSkill, setNewSkill] = useState("");
+
+  useEffect(() => {
+    const needsEdu = !resume.education?.length;
+    const needsLang = !resume.languages?.length;
+    if (!needsEdu && !needsLang) return;
+    onChange({
+      ...resume,
+      education: needsEdu
+        ? [
+            {
+              school: "",
+              degree: "",
+              field: "",
+              year: "",
+              grade: "",
+              description: "",
+            },
+          ]
+        : resume.education,
+      languages: needsLang
+        ? [
+            { language: "English", proficiency: "Proficient" },
+            { language: "Hindi", proficiency: "Native" },
+          ]
+        : resume.languages,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const updatePersonalInfo = (field: string, value: string) => {
     onChange({
@@ -240,7 +287,12 @@ export function ResumeEditor({
 
   return (
     <div className="space-y-6">
-      {/* Horizontal Step Tabs */}
+      <div>
+        <h3 className="text-base font-bold text-slate-900">
+          Step {activeStep + 1} of {SECTIONS.length} — {SECTIONS[activeStep]?.label}
+        </h3>
+        <p className="text-xs text-slate-500">Fill each section. Preview updates on the right. Then download PDF.</p>
+      </div>
       <div className="flex gap-1.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-slate-200">
         {SECTIONS.map((sec, idx) => {
           const Icon = sec.icon;
@@ -272,7 +324,7 @@ export function ResumeEditor({
               <p className="text-xs text-slate-500">Contact details and professional title for your header.</p>
             </div>
             <Badge tone="blue" className="text-[10px]">
-              <Sparkles size={11} className="mr-1" /> Imported from Profile
+              Required
             </Badge>
           </div>
 
@@ -451,6 +503,15 @@ export function ResumeEditor({
                         onChange={(e) => updateEducation(idx, "year", e.target.value)}
                       />
                     </div>
+                    <div>
+                      <Label>Score / Percentage</Label>
+                      <Input
+                        className="mt-1"
+                        placeholder="e.g. 78% or 8.2 CGPA"
+                        value={edu.grade || ""}
+                        onChange={(e) => updateEducation(idx, "grade", e.target.value)}
+                      />
+                    </div>
                   </div>
                 </div>
               ))}
@@ -556,6 +617,27 @@ export function ResumeEditor({
                         onChange={(e) => updateExperience(idx, "end", e.target.value)}
                       />
                     </div>
+                    <div>
+                      <Label>City / Location</Label>
+                      <Input
+                        className="mt-1"
+                        placeholder="e.g. Delhi"
+                        value={exp.location || ""}
+                        onChange={(e) => updateExperience(idx, "location", e.target.value)}
+                      />
+                    </div>
+                    <div className="flex items-end">
+                      <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                        <input
+                          type="checkbox"
+                          checked={!!exp.current}
+                          onChange={(e) =>
+                            updateExperience(idx, "current", e.target.checked)
+                          }
+                        />
+                        Currently working here
+                      </label>
+                    </div>
                   </div>
 
                   <div>
@@ -604,6 +686,20 @@ export function ResumeEditor({
             >
               Add
             </Button>
+          </div>
+
+          <p className="text-[11px] font-semibold text-slate-500">Tap to add common skills:</p>
+          <div className="flex flex-wrap gap-1.5">
+            {SKILL_SUGGESTIONS.filter((s) => !(resume.skills || []).includes(s)).map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => onChange({ ...resume, skills: [...(resume.skills || []), s] })}
+                className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:border-[#0f5daa] hover:text-[#0f5daa]"
+              >
+                + {s}
+              </button>
+            ))}
           </div>
 
           <div className="flex flex-wrap gap-2 pt-2">
@@ -875,14 +971,18 @@ export function ResumeEditor({
         >
           <ChevronLeft size={16} /> Previous
         </Button>
-        <Button
-          type="button"
-          disabled={activeStep === SECTIONS.length - 1}
-          onClick={() => setActiveStep(Math.min(SECTIONS.length - 1, activeStep + 1))}
-          className="gap-1.5 bg-[#0f5daa] hover:bg-[#0c4d8c] text-white rounded-xl font-semibold"
-        >
-          Next Section <ChevronRight size={16} />
-        </Button>
+        {activeStep === SECTIONS.length - 1 ? (
+          <p className="text-[13px] font-semibold text-emerald-700">Resume form complete. Use Download PDF above.</p>
+        ) : (
+          <Button
+            type="button"
+            disabled={activeStep === SECTIONS.length - 1}
+            onClick={() => setActiveStep(Math.min(SECTIONS.length - 1, activeStep + 1))}
+            className="gap-1.5 bg-[#0f5daa] hover:bg-[#0c4d8c] text-white rounded-xl font-semibold"
+          >
+            Next Section <ChevronRight size={16} />
+          </Button>
+        )}
       </div>
     </div>
   );

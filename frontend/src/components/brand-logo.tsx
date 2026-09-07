@@ -18,7 +18,7 @@ export function BrandLogo({
       width={340}
       height={90}
       priority
-      className="h-full w-auto max-w-[210px] object-contain object-left sm:max-w-[260px] lg:max-w-[300px]"
+      className="h-full w-auto max-w-[158px] object-contain object-left sm:max-w-[240px] lg:max-w-[280px]"
       unoptimized
     />
   );

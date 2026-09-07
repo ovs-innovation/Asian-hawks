@@ -40,7 +40,18 @@ const allowedOrigins = [
   "http://localhost:3001",
 ];
 
-app.use(cors({ origin: allowedOrigins.length ? allowedOrigins : true, credentials: true }));
+const localhostOriginPattern = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin) || localhostOriginPattern.test(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: "15mb" }));
 app.use(express.urlencoded({ limit: "15mb", extended: true }));
 app.use(cookieParser());
@@ -180,3 +191,4 @@ async function connectMongo(attempt = 1) {
 }
 
 connectMongo();
+

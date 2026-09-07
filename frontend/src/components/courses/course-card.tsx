@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Clock } from "lucide-react";
 import { SafeImage } from "@/components/ui/safe-image";
 import { courseModeLabel } from "@/lib/courses";
 
@@ -22,30 +23,26 @@ export function CourseCard({ course }: { course: CourseCardCourse }) {
   return (
     <Link
       href={`/courses/${course.slug}`}
-      className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#e6edf5] bg-white shadow-[0_1px_2px_rgba(3,34,76,0.04)] sm:hover:shadow-[0_12px_32px_rgba(3,34,76,0.1)]"
+      className="flex h-full flex-col overflow-hidden rounded-xl border border-[#e8eef5] bg-white hover:border-[#c5d4e8]"
     >
-      <div className="relative h-[148px] overflow-hidden">
-        <SafeImage src={course.image || "/courses/bank-branch.jpg"} alt={course.title} className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#03224c]/80 via-transparent to-transparent" />
-        <p className="absolute bottom-2 left-3 max-w-[85%] truncate text-[10px] font-semibold uppercase tracking-[0.1em] text-white/90 sm:bottom-3 sm:left-4 sm:text-[11px]">
-          {course.category}
-        </p>
+      <div className="relative h-[108px] overflow-hidden bg-[#eaf3fb]">
+        <SafeImage src={course.image || "/courses/bank-branch.jpg"} alt="" className="h-full w-full object-cover" />
       </div>
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <div className="flex items-start justify-between gap-2.5">
-          <h3 className="text-[16px] font-bold leading-snug text-[#111827] flex-1">{course.title}</h3>
-          <span className="shrink-0 text-[16px] font-extrabold text-[#0f5daa] sm:text-[18px]">
-            ₹{price.toLocaleString("en-IN")}
-          </span>
-        </div>
-        <p className="mt-2 text-[13px] text-[#64748b]">
+      <div className="flex flex-1 flex-col px-3.5 py-3">
+        {course.category ? (
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#0f5daa]">{course.category}</p>
+        ) : null}
+        <h3 className="mt-1 line-clamp-2 text-[14px] font-semibold leading-snug text-[#1b2437]">{course.title}</h3>
+        <p className="mt-2 flex items-center gap-1 text-[12px] text-[#6c6c80]">
+          <Clock size={12} />
           {course.duration} · {mode}
         </p>
-        {course.placement ? <p className="mt-1 text-[13px] text-[#64748b]">For {course.placement}</p> : null}
-        <div className="mt-auto pt-4">
-          <span className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#0f5daa] text-[13px] font-semibold text-white">
-            View course
-          </span>
+        {course.placement ? (
+          <p className="mt-0.5 text-[12px] text-[#6c6c80]">For {course.placement}</p>
+        ) : null}
+        <div className="mt-auto flex items-center justify-between border-t border-[#f0f0f5] pt-3">
+          <span className="text-[15px] font-bold text-[#1b2437]">₹{price.toLocaleString("en-IN")}</span>
+          <span className="text-[13px] font-semibold text-[#275df5]">View details</span>
         </div>
       </div>
     </Link>

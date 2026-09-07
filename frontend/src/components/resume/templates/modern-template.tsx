@@ -21,7 +21,7 @@ export function ModernTemplate({ data }: { data: ResumeData }) {
 
   return (
     <div
-      className="resume-document bg-white text-slate-800 font-sans leading-relaxed text-[13px] p-8 sm:p-10 shadow-sm min-h-[1050px] w-full max-w-[800px] mx-auto box-border"
+      className="resume-document mx-auto box-border w-[794px] min-h-[1123px] max-w-[794px] bg-white p-12 font-sans text-[13px] leading-relaxed text-slate-800 shadow-sm"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* Top Header Card */}

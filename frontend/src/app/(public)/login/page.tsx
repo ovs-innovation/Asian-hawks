@@ -117,9 +117,9 @@ function LoginForm() {
   const signupHref = redirect ? `/signup?redirect=${encodeURIComponent(redirect)}` : "/signup";
 
   return (
-    <div className="w-full max-w-5xl mx-auto flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-6 lg:gap-0 relative">
+    <div className="relative mx-auto flex w-full min-w-0 max-w-5xl flex-col items-stretch justify-center gap-6 lg:flex-row lg:items-stretch lg:gap-0">
       {/* Left Card: "New to Asian Hawks?" Teaser */}
-      <div className="w-full lg:w-[440px] shrink-0 bg-white rounded-3xl lg:rounded-r-none border border-slate-200/90 p-8 sm:p-10 shadow-xs flex flex-col justify-between relative overflow-hidden z-0">
+      <div className="relative z-0 flex w-full shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-10 lg:w-[440px] lg:rounded-r-none">
         <div>
           <h3 className="text-xl font-bold text-slate-900 tracking-tight">New to Asian Hawks?</h3>
 
@@ -175,7 +175,7 @@ function LoginForm() {
       </div>
 
       {/* Right Elevated Login Card (Naukri Style) */}
-      <div className="w-full max-w-[460px] bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 shadow-xl lg:-ml-6 z-10 my-auto shrink-0">
+      <div className="z-10 my-auto w-full min-w-0 max-w-[460px] self-center rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xl sm:p-10 lg:-ml-6 lg:shrink-0">
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Login</h1>
         <p className="mt-1 text-xs text-slate-500 font-medium">
           {loginMode === "password"

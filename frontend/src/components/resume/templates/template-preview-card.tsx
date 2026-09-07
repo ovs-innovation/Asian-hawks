@@ -35,8 +35,7 @@ export function TemplatePreviewCard({
     const updateScale = () => {
       if (containerRef.current) {
         const containerWidth = containerRef.current.clientWidth;
-        // Standard template design is authored at 800px wide
-        const newScale = containerWidth / 800;
+        const newScale = containerWidth / 794;
         setScale(Math.max(0.2, newScale));
       }
     };
@@ -82,8 +81,8 @@ export function TemplatePreviewCard({
           <div
             className="absolute top-0 left-0 origin-top-left bg-white pointer-events-none"
             style={{
-              width: "800px",
-              minHeight: "1130px",
+              width: "794px",
+              minHeight: "1123px",
               transform: `scale(${scale})`,
             }}
           >

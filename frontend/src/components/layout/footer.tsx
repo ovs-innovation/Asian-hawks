@@ -41,8 +41,8 @@ const cols = [
 export function Footer() {
   return (
     <footer className="bg-[var(--navy)] text-white">
-      <div className="mx-auto grid w-full max-w-[var(--max-w)] gap-8 px-4 py-10 sm:gap-10 sm:px-5 sm:py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
-        <div className="min-w-0">
+      <div className="mx-auto grid w-full max-w-[var(--max-w)] grid-cols-2 gap-8 px-4 py-10 sm:gap-10 sm:px-5 sm:py-14 md:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+        <div className="min-w-0 col-span-2 lg:col-span-1">
           <span className="inline-flex rounded-lg bg-white px-2 py-1">
             <BrandLogo height={44} />
           </span>
