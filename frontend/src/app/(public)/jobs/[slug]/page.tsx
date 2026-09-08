@@ -58,7 +58,12 @@ export default function JobDetailPage() {
             <span className="inline-flex items-center gap-1.5"><Briefcase size={15} /> {job.experience || "Not specified"}</span>
             <span className="inline-flex items-center gap-1.5"><Wallet size={15} /> {formatSalary(job.minSalary, job.maxSalary, job.currency)}</span>
             <span className="inline-flex items-center gap-1.5"><MapPin size={15} /> {job.location || "Pan India"}</span>
-            <span className="inline-flex items-center gap-1.5"><Clock size={15} /> Posted {timeAgo(job.createdAt)}</span>
+            <span className="inline-flex items-center gap-1.5"><Clock size={15} /> Posted {timeAgo(job.publishedAt || job.createdAt)}</span>
+            {job.deadline ? (
+              <span className="inline-flex items-center gap-1.5 text-[#b31b43]">
+                Last date {new Date(job.deadline).toLocaleDateString("en-IN")}
+              </span>
+            ) : null}
           </div>
           <hr className="my-6 border-[#e5e7eb]" />
           <h2 className="text-base font-bold text-[#111827]">Job description</h2>

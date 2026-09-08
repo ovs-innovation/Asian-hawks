@@ -45,10 +45,7 @@ const JOB_PATCH_FIELDS = [
   "featured",
   "urgent",
   "status",
-  "seoTitle",
-  "metaDescription",
-  "keywords",
-  "attachments",
+  "company",
 ];
 
 function escapeRegex(input = "") {
@@ -247,6 +244,32 @@ export async function adminCompanies(req, res) {
   res.json({ items, total, page, pages: Math.ceil(total / limit) });
 }
 
+export async function createAdminCompany(req, res) {
+  const name = String(req.body.name || "").trim();
+  if (!name) return res.status(400).json({ message: "Company name is required" });
+  const slug = slugify(name, { lower: true, strict: true }) || `company-${Date.now().toString(36)}`;
+  const existing = await Company.findOne({
+    $or: [{ slug }, { name: new RegExp(`^${escapeRegex(name)}$`, "i") }],
+  });
+  if (existing) return res.status(409).json({ message: "Company already exists" });
+  const company = await Company.create({
+    name,
+    slug,
+    industry: req.body.industry || "",
+    location: req.body.location || "Pan India",
+    status: "approved",
+    verified: true,
+    owner: req.user._id,
+  });
+  await AuditLog.create({
+    actor: req.user._id,
+    action: "company.create",
+    resource: String(company._id),
+    meta: { name },
+  });
+  res.status(201).json({ company });
+}
+
 export async function patchCompanyAdmin(req, res) {
   const updates = pickFields(req.body, COMPANY_PATCH_FIELDS);
   const company = await Company.findByIdAndUpdate(req.params.id, updates, { new: true });
@@ -394,7 +417,7 @@ export async function createAdminJob(req, res) {
     location: req.body.location || company.location || "Pan India",
     city: req.body.city || company.city || "",
     country: req.body.country || company.country || "India",
-    mapUrl: req.body.mapUrl || "",
+    deadline: req.body.deadline ? new Date(req.body.deadline) : undefined,
     featured: Boolean(req.body.featured),
     urgent: Boolean(req.body.urgent),
     seoTitle: req.body.seoTitle || `${title} at ${company.name}`,
@@ -418,6 +441,9 @@ export async function createAdminJob(req, res) {
 
 export async function patchAdminJob(req, res) {
   const updates = pickFields(req.body, JOB_PATCH_FIELDS);
+  if (Object.prototype.hasOwnProperty.call(updates, "deadline")) {
+    updates.deadline = updates.deadline ? new Date(updates.deadline) : null;
+  }
   const job = await Job.findById(req.params.id);
   if (!job) return res.status(404).json({ message: "Job not found" });
   const prevStatus = job.status;

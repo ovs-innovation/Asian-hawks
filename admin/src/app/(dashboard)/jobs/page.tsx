@@ -7,7 +7,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import { timeAgo } from "@/lib/utils";
 import { toast } from "sonner";
-import { Trash2, Eye, Star, Zap, Pencil, Plus } from "lucide-react";
+import { Trash2, Eye, Star, Pencil, Plus, Pause } from "lucide-react";
 
 type Job = {
   _id: string;
@@ -155,7 +155,6 @@ function JobsContent() {
                       {job.title}
                     </Link>
                     {job.featured && <Star className="ml-1 inline h-3 w-3 text-amber-500" />}
-                    {job.urgent && <Zap className="ml-1 inline h-3 w-3 text-red-500" />}
                   </td>
                   <td className="px-4 py-3 text-[#6b7280]">{job.category ?? "—"}</td>
                   <td className="px-4 py-3 text-[#6b7280]">{job.company?.name ?? "—"}</td>
@@ -174,9 +173,26 @@ function JobsContent() {
                       {job.status === "draft" && (
                         <button
                           onClick={() => patchMutation.mutate({ id: job._id, patch: { status: "published" } })}
-                          className="rounded px-2 py-1 text-xs bg-green-50 text-green-700 transition hover:bg-green-100"
+                          className="rounded px-2 py-1 text-xs bg-green-50 text-green-700"
                         >
                           Publish
+                        </button>
+                      )}
+                      {job.status === "published" && (
+                        <button
+                          onClick={() => patchMutation.mutate({ id: job._id, patch: { status: "paused" } })}
+                          className="rounded p-1.5 text-[#9ca3af] hover:bg-amber-50 hover:text-amber-600"
+                          title="Pause"
+                        >
+                          <Pause className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                      {job.status === "paused" && (
+                        <button
+                          onClick={() => patchMutation.mutate({ id: job._id, patch: { status: "published" } })}
+                          className="rounded px-2 py-1 text-xs bg-green-50 text-green-700"
+                        >
+                          Resume
                         </button>
                       )}
                       <Link
@@ -195,7 +211,7 @@ function JobsContent() {
                       </button>
                       {job.slug ? (
                         <a
-                          href={`http://localhost:3000/jobs/${job.slug}`}
+                          href={`${(process.env.NEXT_PUBLIC_SITE_URL || "http://127.0.0.1:3000").replace("://localhost", "://127.0.0.1")}/jobs/${job.slug}`}
                           target="_blank"
                           rel="noreferrer"
                           className="rounded p-1.5 text-[#9ca3af] transition hover:bg-blue-50 hover:text-[#0f5daa]"

@@ -62,6 +62,7 @@ export type DemoJob = {
   skills: string[];
   createdAt: string;
   publishedAt?: string;
+  deadline?: string;
   status?: string;
   applicationsCount: number;
   responsibilities: string;

@@ -2,7 +2,7 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import { timeAgo } from "@/lib/utils";
 import { toast } from "sonner";
@@ -18,9 +18,15 @@ type User = {
 
 function UsersContent() {
   const sp = useSearchParams();
+  const router = useRouter();
   const qc = useQueryClient();
   const [search, setSearch] = useState("");
   const role = sp.get("role") ?? "";
+  const roles = [
+    { id: "", label: "All" },
+    { id: "candidate", label: "Candidates" },
+    { id: "recruiter", label: "Recruiters" },
+  ];
 
   const { data, isLoading } = useQuery<{ items: User[]; total: number }>({
     queryKey: ["admin-users", role, search],
@@ -52,6 +58,20 @@ function UsersContent() {
           onChange={(e) => setSearch(e.target.value)}
           className="rounded-lg border border-[#d1d5db] px-3 py-1.5 text-sm outline-none focus:border-[#0f5daa] w-52"
         />
+      </div>
+      <div className="mb-4 flex gap-1">
+        {roles.map((r) => (
+          <button
+            key={r.id || "all"}
+            type="button"
+            onClick={() => router.push(r.id ? `/users?role=${r.id}` : "/users")}
+            className={`rounded-full px-3 py-1 text-xs font-medium ${
+              role === r.id ? "bg-[#0f5daa] text-white" : "bg-[#f3f4f6] text-[#6b7280]"
+            }`}
+          >
+            {r.label}
+          </button>
+        ))}
       </div>
 
       {isLoading ? (

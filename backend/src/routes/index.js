@@ -78,18 +78,19 @@ router.patch("/admin/enquiries/:id", protect, authorize(...adminRoles), platform
 router.delete("/admin/enquiries/:id", protect, authorize(...adminRoles), platform.deleteAdminEnquiry);
 router.get("/admin/overview", protect, authorize(...adminRoles), platform.adminOverview);
 router.get("/admin/users", protect, authorize(...adminRoles), platform.adminUsers);
-router.patch("/admin/users/:id", protect, authorize("super_admin"), platform.patchUser);
+router.patch("/admin/users/:id", protect, authorize(...adminRoles), platform.patchUser);
 router.get("/admin/companies", protect, authorize(...adminRoles), platform.adminCompanies);
 router.patch("/admin/companies/:id", protect, authorize(...adminRoles), platform.patchCompanyAdmin);
 router.get("/admin/jobs", protect, authorize(...adminRoles), platform.adminJobs);
 router.post("/admin/jobs", protect, authorize(...adminRoles), platform.createAdminJob);
 router.get("/admin/jobs/:id", protect, authorize(...adminRoles), platform.adminJobDetail);
 router.patch("/admin/jobs/:id", protect, authorize(...adminRoles), platform.patchAdminJob);
-router.delete("/admin/jobs/:id", protect, authorize("super_admin"), platform.deleteAdminJob);
+router.delete("/admin/jobs/:id", protect, authorize(...adminRoles), platform.deleteAdminJob);
+router.post("/admin/companies", protect, authorize(...adminRoles), platform.createAdminCompany);
 router.get("/admin/categories", protect, authorize(...adminRoles), platform.categories.list);
 router.post("/admin/categories", protect, authorize(...adminRoles), platform.categories.create);
 router.patch("/admin/categories/:id", protect, authorize(...adminRoles), platform.categories.update);
-router.delete("/admin/categories/:id", protect, authorize("super_admin"), platform.categories.remove);
+router.delete("/admin/categories/:id", protect, authorize(...adminRoles), platform.categories.remove);
 router.post("/admin/blogs", protect, authorize(...adminRoles), platform.blogs.create);
 router.patch("/admin/blogs/:id", protect, authorize(...adminRoles), platform.blogs.update);
 router.post("/admin/taxonomies", protect, authorize(...adminRoles), platform.createTaxonomy);
@@ -98,9 +99,9 @@ router.delete("/admin/taxonomies/:id", protect, authorize("super_admin"), platfo
 router.get("/admin/audit", protect, authorize(...adminRoles), platform.adminAudit);
 router.get("/admin/analytics", protect, authorize(...adminRoles), platform.adminAnalytics);
 router.get("/admin/billing", protect, authorize(...adminRoles), platform.billing);
-router.get("/admin/settings", protect, authorize("super_admin"), platform.settings);
-router.post("/admin/settings", protect, authorize("super_admin"), platform.settings);
-router.put("/admin/settings", protect, authorize("super_admin"), platform.settings);
+router.get("/admin/settings", protect, authorize(...adminRoles), platform.settings);
+router.post("/admin/settings", protect, authorize(...adminRoles), platform.settings);
+router.put("/admin/settings", protect, authorize(...adminRoles), platform.settings);
 router.get("/tickets", protect, platform.tickets);
 router.post("/tickets", protect, platform.tickets);
 

@@ -5,7 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { timeAgo, API_URL } from "@/lib/utils";
-import { Search, FileText, Mail, Phone, ExternalLink, UserCheck, Briefcase, Filter, Download } from "lucide-react";
+import { Search, Download, Mail, Phone } from "lucide-react";
 
 type Candidate = {
   _id: string;
