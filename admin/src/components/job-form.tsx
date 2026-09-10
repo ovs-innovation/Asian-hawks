@@ -235,7 +235,7 @@ export function JobForm({ job, initialCategory }: { job?: JobRecord; initialCate
           {!form.company ? (
             <div className="md:col-span-2">
               <label className={labelClass}>New company name</label>
-              <input className={inputClass} value={form.companyName} onChange={(e) => set("companyName", e.target.value)} placeholder="e.g. HDFC Bank" />
+              <input className={inputClass} value={form.companyName} onChange={(e) => set("companyName", e.target.value)} placeholder="e.g. Acme Services" />
             </div>
           ) : null}
           <div>

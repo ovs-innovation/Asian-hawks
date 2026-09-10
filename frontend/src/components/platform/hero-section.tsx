@@ -6,7 +6,6 @@ import { JobSearchBar } from "@/components/platform/job-search-bar";
 import { CompanyLogo } from "@/components/company-logo";
 import { formatSalary } from "@/lib/utils";
 import { useJobs } from "@/hooks/use-jobs";
-import { GOV_JOBS_PREVIEW } from "@/lib/platform-data";
 
 function DashboardMockup() {
   const { data: jobs = [] } = useJobs();
@@ -66,14 +65,14 @@ function DashboardMockup() {
               {rows.length === 0 && (
                 <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] px-3 py-2.5">
                   <FileText size={16} className="text-[var(--primary)]" />
-                  <p className="text-[12px] font-medium">{GOV_JOBS_PREVIEW[0].title}</p>
+                  <p className="text-[12px] font-medium">Banking Operations Executive</p>
                 </div>
               )}
             </div>
 
             <div className="mt-3 flex items-center justify-between rounded-xl bg-[#eff6ff] px-3 py-2 text-[11px] text-[var(--primary)]">
               <span className="inline-flex items-center gap-1.5 font-medium">
-                <Bell size={13} /> 3 new government postings today
+                <Bell size={13} /> 3 new job postings today
               </span>
               <TrendingUp size={13} />
             </div>
@@ -96,7 +95,7 @@ export function HeroSection() {
             Find Your Next Opportunity
           </h1>
           <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-[var(--text-secondary)]">
-            Government Jobs, Private Jobs & Career Growth — All in One Place.
+            Private Jobs, Banking Careers & Professional Growth — All in One Place.
           </p>
 
           <JobSearchBar className="mt-8" />

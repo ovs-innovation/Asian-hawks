@@ -139,7 +139,6 @@ export default function CandidateSavedJobsPage() {
                       >
                         {j.title}
                       </Link>
-                      {j.category === "Government" && <Badge tone="blue">Government</Badge>}
                       {j.urgent && <Badge tone="amber">Urgent</Badge>}
                     </div>
 

@@ -115,7 +115,7 @@ export default function HomePage() {
             { href: "/jobs?keyword=Remote", label: "Remote", jobs: "2.1K+", Icon: Home },
             { href: "/jobs?keyword=Internship", label: "Internship", jobs: "1.2K+", Icon: GraduationCap },
             { href: "/jobs?keyword=Bank", label: "Banking", jobs: "3.4K+", Icon: Landmark },
-            { href: "/government-jobs", label: "Govt", jobs: `${(PLATFORM_STATS.govJobs / 1000).toFixed(1)}K+`, Icon: Briefcase },
+            { href: "/jobs?keyword=Fresher", label: "Freshers", jobs: "1.8K+", Icon: Briefcase },
           ].map(({ href, label, jobs, Icon }) => (
             <Link key={label} href={href} className="flex flex-col items-center text-center">
               <span className="grid h-[72px] w-[72px] place-items-center rounded-full bg-white text-[#275df5] shadow-[0_2px_8px_rgba(39,93,245,0.12)] ring-1 ring-[#eef2ff]">
@@ -134,10 +134,10 @@ export default function HomePage() {
         <div className="mx-auto grid w-full max-w-[var(--max-w)] grid-cols-1 gap-2.5 px-4 sm:grid-cols-2 sm:px-5 lg:grid-cols-5">
           {[
             {
-              href: "/government-jobs",
-              label: "Government Jobs",
-              sub: "SSC, Railway, Banking",
-              count: `${PLATFORM_STATS.govJobs.toLocaleString()}+`,
+              href: "/jobs?keyword=Bank",
+              label: "Banking Jobs",
+              sub: "Leading Private Banks",
+              count: "Active",
               Icon: Landmark,
               tone: "bg-[#eef3f8] text-[#03224c]",
             },
@@ -207,7 +207,7 @@ export default function HomePage() {
             [Briefcase, `${PLATFORM_STATS.jobs.toLocaleString()}+`, "Jobs Available"],
             [Building2, "850+", "Companies"],
             [Users, `${PLATFORM_STATS.placements.toLocaleString()}+`, "Students placed"],
-            [Landmark, `${PLATFORM_STATS.govJobs.toLocaleString()}+`, "Government jobs"],
+            [Landmark, "50+", "Banking tie-ups"],
             [GraduationCap, "120+", "Hiring partners"],
           ].map(([Icon, n, l]) => (
             <div key={l as string} className="flex flex-col gap-1 rounded-xl bg-[#f8fafc] px-3 py-3.5 sm:flex-row sm:items-center sm:gap-3 sm:bg-transparent sm:px-4 sm:py-5">

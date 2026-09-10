@@ -43,11 +43,11 @@ export const PLATFORM_STATS = {
 };
 
 export const TRENDING_SEARCHES = [
-  "SSC CGL",
-  "Railway",
+  "Banking Operations",
+  "Branch Executive",
   "React Developer",
   "Data Analyst",
-  "Construction Tender",
+  "Commercial Tender",
   "Digital Marketing",
   "Bank PO",
   "Internship",
@@ -55,15 +55,15 @@ export const TRENDING_SEARCHES = [
 
 export const QUICK_CATEGORIES = [
   { label: "IT & Software", href: "/private-jobs?keyword=Software" },
-  { label: "Banking", href: "/government-jobs?keyword=Bank" },
-  { label: "SSC", href: "/government-jobs?keyword=SSC" },
-  { label: "Railway", href: "/government-jobs?keyword=Railway" },
-  { label: "MSME", href: "/tenders?keyword=MSME" },
+  { label: "Banking", href: "/jobs?keyword=Bank" },
+  { label: "Operations", href: "/jobs?keyword=Operations" },
+  { label: "Customer Support", href: "/jobs?keyword=Support" },
+  { label: "Commercial", href: "/tenders" },
   { label: "Internship", href: "/internships" },
 ];
 
 export const PLACEMENT_PARTNERS = [
-  "TCS", "Infosys", "Wipro", "HCL", "Accenture", "Capgemini", "Deloitte", "KPMG",
+  "Banking Networks", "Fintech Enterprises", "Retail Finance Associates", "National Staffing", "Enterprise Solutions", "Capital Advisory",
 ];
 
 export const DEMO_TENDERS: DemoTender[] = [
@@ -160,7 +160,7 @@ export const DEMO_COURSES: DemoCourse[] = [
     image: "/courses/atm-field.jpg",
     featured: true,
     description:
-      "Practical training for ATM Mitra, field supervisor, and business correspondent work — site visits, cash loading support, complaint handling, and reporting used on SBI and other bank projects.",
+      "Practical training for ATM Mitra, field supervisor, and business correspondent work — site visits, cash loading support, complaint handling, and reporting used across bank branch and field projects.",
     modules: [
       "ATM ecosystem, roles, and safety rules",
       "Field visits, audit checklist, and photo reporting",
@@ -179,11 +179,11 @@ export const DEMO_COURSES: DemoCourse[] = [
     price: 12999,
     rating: 4.6,
     students: 3200,
-    placement: "IBPS / SBI exams",
+    placement: "Banking examinations",
     image: "/courses/bank-exam.jpg",
     featured: true,
     description:
-      "Structured prep for IBPS and SBI Clerk / PO: quantitative aptitude, reasoning, English, and banking awareness, with weekly mocks and doubt sessions.",
+      "Structured prep for competitive banking examinations: quantitative aptitude, reasoning, English, and banking awareness, with weekly mocks and doubt sessions.",
     modules: [
       "Quant, reasoning, and English fundamentals",
       "Banking awareness and current affairs",
@@ -216,56 +216,38 @@ export const DEMO_COURSES: DemoCourse[] = [
   },
 ];
 
-export const GOV_JOBS_PREVIEW = [
-  {
-    title: "Data Entry Operator",
-    org: "Indian Army",
-    location: "Jalandhar Cantt",
-    qualification: "12th Pass",
-    lastDate: "2026-09-12",
-    vacancies: 4,
-  },
-  {
-    title: "Seva Sarthi",
-    org: "SBI Client Project",
-    location: "Pan India",
-    qualification: "Graduate",
-    lastDate: "2026-09-20",
-    vacancies: 25,
-  },
-  {
-    title: "ATM Mitra - Field Executive",
-    org: "SBI Client Project",
-    location: "Pan India",
-    qualification: "Graduate",
-    lastDate: "2026-09-28",
-    vacancies: 30,
-  },
-];
+export const GOV_JOBS_PREVIEW: Array<{
+  title: string;
+  org: string;
+  location: string;
+  qualification: string;
+  lastDate: string;
+  vacancies: number;
+}> = [];
 
 export const SUCCESS_STORIES = [
   {
     name: "Rahul Sharma",
-    role: "Software Engineer at TCS",
+    role: "Software Engineer",
     quote: "Completed the full-stack course and got placed within 3 months.",
     image: PHOTOS.james,
   },
   {
     name: "Priya Patel",
-    role: "SSC CGL Selected",
-    quote: "The exam prep course and job alerts kept me on track throughout.",
+    role: "Bank Operations Officer",
+    quote: "The banking training course and job alerts helped me land my banking role.",
     image: PHOTOS.priya,
   },
   {
     name: "Amit Kumar",
-    role: "MSME Contractor",
-    quote: "Won my first government tender after using the tender alert system.",
+    role: "Commercial Contractor",
+    quote: "Secured our corporate contracting projects after using the tender alert system.",
     image: PHOTOS.maya,
   },
 ];
 
 export const STUDENT_REVIEWS = [
   { name: "Neha K.", course: "Web Development", rating: 5, text: "Structured curriculum and real projects. Got interview calls in week 4." },
-  { name: "Vikram S.", course: "SSC CGL Prep", rating: 5, text: "Daily tests and doubt sessions made all the difference." },
+  { name: "Vikram S.", course: "Banking Operations Prep", rating: 5, text: "Daily tests and doubt sessions made all the difference." },
   { name: "Sana M.", course: "Digital Marketing", rating: 4, text: "Placement support was genuine — not just promises." },
 ];

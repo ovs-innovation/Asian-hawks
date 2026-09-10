@@ -62,7 +62,7 @@ const courses = [
     featured: true,
     status: "published",
     description:
-      "Practical training for ATM Mitra, field supervisor, and business correspondent work — site visits, cash loading support, complaint handling, and reporting used on SBI and other bank projects.",
+      "Practical training for ATM Mitra, field supervisor, and business correspondent work — site visits, cash loading support, complaint handling, and reporting used across bank branch and field projects.",
     modules: [
       "ATM ecosystem, roles, and safety rules",
       "Field visits, audit checklist, and photo reporting",
@@ -83,12 +83,12 @@ const courses = [
     price: 12999,
     rating: 4.6,
     students: 3200,
-    placement: "IBPS / SBI exams",
+    placement: "Banking examinations",
     image: "/courses/bank-exam.jpg",
     featured: true,
     status: "published",
     description:
-      "Structured prep for IBPS and SBI Clerk / PO: quantitative aptitude, reasoning, English, and banking awareness, with weekly mocks and doubt sessions.",
+      "Structured prep for competitive banking examinations: quantitative aptitude, reasoning, English, and banking awareness, with weekly mocks and doubt sessions.",
     modules: [
       "Quant, reasoning, and English fundamentals",
       "Banking awareness and current affairs",

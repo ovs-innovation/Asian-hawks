@@ -41,7 +41,6 @@ const categories = [
   "Graphic Design",
   "Legal",
   "Operations",
-  "Government",
   "Internships",
   "Freelancing",
 ];

@@ -31,7 +31,7 @@ export default function AboutPage() {
               Asian Hawks Manpower Services
             </h1>
             <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-white/90">
-              We help people find work and get ready for it — government and private jobs, banking training, and placement on real bank projects.
+              We help people find work and get ready for it — private jobs, banking training, and placement on real bank projects.
             </p>
             <p className="mt-4 text-[16px] font-semibold text-white">Find Jobs. Learn Skills. Build Your Future.</p>
             <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">

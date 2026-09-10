@@ -15,7 +15,7 @@ function TendersContent() {
 
   return (
     <div className="mx-auto w-full max-w-[var(--max-w)] px-5 py-10">
-      <SectionHeader title="Government Tenders" subtitle="Browse and bookmark active tenders across India" />
+      <SectionHeader title="Commercial & Public Tenders" subtitle="Browse and bookmark active tenders across India" />
       <div className="overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)]">
         {filtered.map((t) => (
           <Link key={t.slug} href={`/tenders/${t.slug}`} className="flex flex-col gap-2 border-b border-[var(--border)] px-5 py-5 last:border-b-0 hover:bg-[var(--bg)] lg:flex-row lg:items-center lg:justify-between">

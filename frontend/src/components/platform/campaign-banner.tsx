@@ -2,45 +2,52 @@
 
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
+import { CheckCircle2, Award, Users, ShieldCheck, Zap, Briefcase } from "lucide-react";
 
-const BANKS = [
-  { name: "SBI", src: "/banks/sbi.svg" },
-  { name: "HDFC", src: "/banks/hdfc.svg" },
-  { name: "ICICI", src: "/banks/icici.svg" },
-  { name: "Axis", src: "/banks/axis.svg" },
-  { name: "PNB", src: "/banks/pnb.svg" },
-  { name: "Kotak", src: "/banks/kotak.svg" },
+const PERKS = [
+  { label: "Verified Hiring", sub: "Pre-screened", Icon: ShieldCheck },
+  { label: "7 Interviews", sub: "Fast-track", Icon: Zap },
+  { label: "ATS Resume", sub: "Bank-ready", Icon: Award },
+  { label: "Pan India", sub: "Multi-city", Icon: Briefcase },
+  { label: "Direct HR", sub: "Verified calls", Icon: Users },
+  { label: "Active Roles", sub: "Updated daily", Icon: CheckCircle2 },
 ];
 
-function LogoColumn({
+function PerkColumn({
   items,
   direction,
 }: {
-  items: typeof BANKS;
+  items: typeof PERKS;
   direction: "up" | "down";
 }) {
   const loop = [...items, ...items];
   return (
     <div className="h-[220px] overflow-hidden">
       <div className={direction === "up" ? "ah-logo-up" : "ah-logo-down"}>
-        {loop.map((bank, i) => (
-          <div
-            key={`${bank.name}-${i}`}
-            className="mb-2 flex h-[52px] w-[108px] items-center justify-center rounded-[12px] bg-white px-2.5 shadow-sm"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={bank.src} alt="" className="h-6 w-full max-w-[88px] object-contain" />
-          </div>
-        ))}
+        {loop.map((perk, i) => {
+          const Icon = perk.Icon;
+          return (
+            <div
+              key={`${perk.label}-${i}`}
+              className="mb-2 flex h-[52px] w-[124px] items-center gap-2 rounded-[12px] bg-white/95 px-3 shadow-sm backdrop-blur-xs"
+            >
+              <Icon size={18} className="shrink-0 text-[#275df5]" />
+              <div className="min-w-0">
+                <p className="truncate text-[11px] font-bold text-[#1b2437]">{perk.label}</p>
+                <p className="truncate text-[9px] font-medium text-[#6c6c80]">{perk.sub}</p>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 }
 
 export function CampaignBanner() {
-  const colA = [BANKS[0], BANKS[1], BANKS[2]];
-  const colB = [BANKS[3], BANKS[4], BANKS[5]];
-  const colC = [BANKS[1], BANKS[3], BANKS[0], BANKS[5]];
+  const colA = [PERKS[0], PERKS[1], PERKS[2]];
+  const colB = [PERKS[3], PERKS[4], PERKS[5]];
+  const colC = [PERKS[1], PERKS[3], PERKS[0], PERKS[5]];
 
   return (
     <section className="bg-white py-4">
@@ -82,9 +89,9 @@ export function CampaignBanner() {
 
             <div className="ah-logo-track relative hidden h-[148px] w-[320px] shrink-0 overflow-hidden lg:block">
               <div className="absolute -right-4 -top-6 flex rotate-[-12deg] gap-2">
-                <LogoColumn items={colA} direction="up" />
-                <LogoColumn items={colB} direction="down" />
-                <LogoColumn items={colC} direction="up" />
+                <PerkColumn items={colA} direction="up" />
+                <PerkColumn items={colB} direction="down" />
+                <PerkColumn items={colC} direction="up" />
               </div>
             </div>
           </div>

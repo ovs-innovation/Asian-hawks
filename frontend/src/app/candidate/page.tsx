@@ -280,7 +280,6 @@ export default function CandidateHome() {
                       <h3 className="font-bold text-slate-900 group-hover:text-[#0f5daa] transition-colors text-base">
                         {j.title}
                       </h3>
-                      {j.category === "Government" && <Badge tone="blue">Government</Badge>}
                       {j.urgent && <Badge tone="amber">Urgent</Badge>}
                     </div>
                     <p className="text-xs font-medium text-slate-500 flex items-center gap-3 flex-wrap">

@@ -5,11 +5,10 @@ import { useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CompanyLogo } from "@/components/company-logo";
 import { IconBriefcase, IconPin, IconRupee } from "@/components/icons/naukri-icons";
-import { GOV_JOBS_PREVIEW } from "@/lib/platform-data";
 import type { DemoJob } from "@/lib/demo-data";
 import { formatSalary, timeAgo } from "@/lib/utils";
 
-type Track = "private" | "gov" | "latest";
+type Track = "private" | "banking" | "latest";
 
 type CardJob = {
   key: string;
@@ -26,12 +25,12 @@ type CardJob = {
 };
 
 const HIRING_COMPANIES = [
-  { name: "SBI", logo: "/banks/sbi.svg", tag: "Banking", href: "/jobs?keyword=SBI" },
-  { name: "HDFC Bank", logo: "/banks/hdfc.svg", tag: "Private Bank", href: "/jobs?keyword=HDFC" },
-  { name: "ICICI Bank", logo: "/banks/icici.svg", tag: "Retail Banking", href: "/jobs?keyword=ICICI" },
-  { name: "Axis Bank", logo: "/banks/axis.svg", tag: "Corporate", href: "/jobs?keyword=Axis" },
-  { name: "PNB", logo: "/banks/pnb.svg", tag: "PSU Bank", href: "/jobs?keyword=PNB" },
-  { name: "Kotak", logo: "/banks/kotak.svg", tag: "NBFC & Bank", href: "/jobs?keyword=Kotak" },
+  { name: "Asian Hawks Manpower", logo: "/logo.png", tag: "Staffing Solutions", href: "/jobs" },
+  { name: "Apex Financial Network", logo: "/logo.png", tag: "Banking Operations", href: "/jobs?keyword=Banking" },
+  { name: "Horizon Retail Services", logo: "/logo.png", tag: "Field Operations", href: "/jobs?keyword=Field" },
+  { name: "Prime Capital Associates", logo: "/logo.png", tag: "Customer Support", href: "/jobs?keyword=Support" },
+  { name: "National Staffing Partners", logo: "/logo.png", tag: "Corporate Hiring", href: "/jobs" },
+  { name: "Vanguard Enterprise", logo: "/logo.png", tag: "Finance & Accounts", href: "/jobs?keyword=Finance" },
 ];
 
 function city(location?: string) {
@@ -155,29 +154,25 @@ export function JobsForYou({ jobs }: { jobs: DemoJob[] }) {
       .slice(0, 8)
       .map(fromLive);
 
-    const gov = GOV_JOBS_PREVIEW.map((j) => ({
-      key: j.title,
-      href: "/government-jobs",
-      title: j.title,
-      company: j.org,
-      logo: j.org.toLowerCase().includes("sbi") ? "/banks/sbi.svg" : "/logo.png",
-      experience: j.qualification,
-      salary: `${j.vacancies.toLocaleString()} vacancies`,
-      location: city(j.location),
-      tags: ["Government", `Last date ${j.lastDate}`],
-      posted: `Apply by ${j.lastDate}`,
-    }));
+    const banking = published
+      .filter((j) => {
+        const cat = (j.category || "").toLowerCase();
+        const title = (j.title || "").toLowerCase();
+        return cat.includes("bank") || title.includes("bank");
+      })
+      .slice(0, 8)
+      .map(fromLive);
 
     return {
       private: live.slice(0, 8),
       latest,
-      gov,
+      banking: banking.length > 0 ? banking : live.slice(0, 8),
     };
   }, [published]);
 
   const tabs: { id: Track; label: string; href: string }[] = [
     { id: "private", label: "Private", href: "/private-jobs" },
-    { id: "gov", label: "Government", href: "/government-jobs" },
+    { id: "banking", label: "Banking", href: "/jobs?keyword=Bank" },
     { id: "latest", label: "Latest", href: "/jobs?sort=latest" },
   ];
   const active = tabs.find((t) => t.id === track)!;
@@ -203,8 +198,8 @@ export function JobsForYou({ jobs }: { jobs: DemoJob[] }) {
       <div className="mx-auto w-full max-w-[var(--max-w)] px-4 sm:px-5">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-[22px] font-bold text-[#1b2437] sm:text-[24px]">Top companies hiring now</h2>
-            <p className="mt-1 text-[14px] text-[#6c6c80]">Banks and staffing partners with live openings.</p>
+            <h2 className="font-display text-[22px] font-bold text-[#1b2437] sm:text-[24px]">Top hiring partners</h2>
+            <p className="mt-1 text-[14px] text-[#6c6c80]">Staffing partners and employers with live openings.</p>
           </div>
           <Arrows onPrev={() => scrollBy(companyTrack, -1, 220)} onNext={() => scrollBy(companyTrack, 1, 220)} />
         </div>

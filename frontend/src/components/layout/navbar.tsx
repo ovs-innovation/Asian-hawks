@@ -16,7 +16,7 @@ const links = [
     href: "/jobs",
     label: "Jobs",
     match: (path: string) =>
-      path.startsWith("/jobs") || path.startsWith("/government-jobs") || path.startsWith("/private-jobs"),
+      path.startsWith("/jobs") || path.startsWith("/private-jobs"),
   },
   { href: "/training", label: "Training", match: (path: string) => path.startsWith("/training") },
   { href: "/resume-builder", label: "Resume Builder", match: (path: string) => path.startsWith("/resume-builder") },

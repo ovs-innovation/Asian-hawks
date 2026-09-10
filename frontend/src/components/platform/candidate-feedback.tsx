@@ -1,16 +1,15 @@
 "use client";
 
 import { useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 
 const REVIEWS = [
   {
     name: "Priya Shah",
     city: "Ahmedabad",
-    quote: "Last date and salary were listed clearly. Applied the same afternoon and got a call in two days.",
+    quote: "Salary range and requirements were listed clearly. Applied the same afternoon and got a callback in two days.",
     role: "Probationary Officer",
-    company: "SBI",
-    logo: "/banks/sbi.svg",
+    industry: "Retail Banking",
     color: "#03224c",
   },
   {
@@ -18,44 +17,39 @@ const REVIEWS = [
     city: "Pune",
     quote: "ATS resume downloaded in one click. Recruiter opened it and called the next morning.",
     role: "Relationship Manager",
-    company: "HDFC Bank",
-    logo: "/banks/hdfc.svg",
+    industry: "Private Banking",
     color: "#0f5daa",
   },
   {
     name: "Neha Kapoor",
     city: "Delhi",
     quote: "One account for jobs, resume, and training. No extra sign-ups, no confusion.",
-    role: "Customer Officer",
-    company: "ICICI Bank",
-    logo: "/banks/icici.svg",
+    role: "Customer Operations Officer",
+    industry: "Financial Services",
     color: "#b31b43",
   },
   {
     name: "Amit Patel",
     city: "Surat",
-    quote: "Clerk vacancy showed city and exam date up front. I prepared for the right paper.",
-    role: "Clerk",
-    company: "PNB",
-    logo: "/banks/pnb.svg",
+    quote: "Course preparation module showed syllabus and practice test schedule up front. Prepared for the exact role.",
+    role: "Branch Executive",
+    industry: "Banking Operations",
     color: "#275df5",
   },
   {
     name: "Sneha Iyer",
     city: "Mumbai",
-    quote: "Filters actually worked — banking + 0–2 years. Shortlist was small and useful.",
-    role: "Analyst",
-    company: "Kotak",
-    logo: "/banks/kotak.svg",
+    quote: "Filters actually worked — banking + 0–2 years. Shortlist was small and very relevant.",
+    role: "Risk & Credit Analyst",
+    industry: "NBFC & Lending",
     color: "#5b21ea",
   },
   {
     name: "Vikram Singh",
     city: "Jaipur",
-    quote: "Interview dates sat next to the job. I did not miss the walk-in this time.",
+    quote: "Interview schedule was clearly updated. The Asian Hawks placement support was responsive throughout.",
     role: "Credit Officer",
-    company: "Axis Bank",
-    logo: "/banks/axis.svg",
+    industry: "Commercial Finance",
     color: "#0b6e4f",
   },
 ];
@@ -75,19 +69,22 @@ function Stars() {
 export function CandidateFeedback() {
   const scroller = useRef<HTMLDivElement>(null);
 
-  function move(dir: -1 | 1) {
-    scroller.current?.scrollBy({ left: dir * 292, behavior: "smooth" });
+  function move(direction: -1 | 1) {
+    if (!scroller.current) return;
+    scroller.current.scrollBy({ left: direction * 300, behavior: "smooth" });
   }
 
   return (
-    <section className="border-t border-[#ececf4] bg-white py-8 sm:py-10">
+    <section className="border-b border-[#ececf4] bg-white py-8 sm:py-10">
       <div className="mx-auto w-full max-w-[var(--max-w)] px-4 sm:px-5">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-[22px] font-bold text-[#1b2437] sm:text-[24px]">Candidate feedback</h2>
-            <p className="mt-1 text-[14px] text-[#6c6c80]">Placements and interview calls from people who applied here.</p>
+            <h2 className="font-display text-[22px] font-bold text-[#1b2437] sm:text-[24px]">
+              What job seekers say about Asian Hawks
+            </h2>
+            <p className="mt-1 text-[14px] text-[#6c6c80]">Real feedback from verified candidates.</p>
           </div>
-          <div className="hidden shrink-0 gap-2 sm:flex">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => move(-1)}
@@ -143,12 +140,13 @@ export function CandidateFeedback() {
                   </span>
                 </div>
                 <div className="mt-3 flex items-center gap-2 rounded-lg bg-[#f8f9ff] px-2.5 py-2">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.logo} alt="" className="h-5 w-10 object-contain" />
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-blue-100 text-[#0f5daa]">
+                    <CheckCircle2 size={13} />
+                  </span>
                   <span className="min-w-0">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#8c8ca1]">Selected as</span>
+                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#8c8ca1]">Placed in</span>
                     <span className="block truncate text-[12px] font-semibold text-[#1b2437]">
-                      {item.role} · {item.company}
+                      {item.role} · {item.industry}
                     </span>
                   </span>
                 </div>

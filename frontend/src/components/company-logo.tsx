@@ -5,22 +5,8 @@ import { cn } from "@/lib/utils";
 
 const DEFAULT_LOGO = "/logo.png";
 
-const NAME_LOGOS: [RegExp, string][] = [
-  [/asian hawks/i, DEFAULT_LOGO],
-  [/state bank|sbi/i, "/banks/sbi.svg"],
-  [/hdfc/i, "/banks/hdfc.svg"],
-  [/icici/i, "/banks/icici.svg"],
-  [/axis/i, "/banks/axis.svg"],
-  [/punjab national|pnb/i, "/banks/pnb.svg"],
-  [/kotak/i, "/banks/kotak.svg"],
-];
-
 export function resolveCompanyLogo(name?: string, logo?: string) {
-  if (logo && logo.trim()) return logo;
-  const label = name || "";
-  for (const [pattern, src] of NAME_LOGOS) {
-    if (pattern.test(label)) return src;
-  }
+  if (logo && logo.trim() && !logo.includes("/banks/")) return logo;
   return DEFAULT_LOGO;
 }
 

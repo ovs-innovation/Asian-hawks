@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     default: "Asian Hawks — Find Jobs Faster. Build Your Career.",
     template: "%s · Asian Hawks",
   },
-  description: "Government jobs, private jobs, and career growth in one place. Asian Hawks Manpower Services Pvt. Ltd.",
+  description: "Private jobs, banking careers, and professional growth in one place. Asian Hawks Manpower Services Pvt. Ltd.",
   icons: {
     icon: [
       { url: "/logo.png", type: "image/png" },

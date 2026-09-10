@@ -355,7 +355,6 @@ function SignupForm() {
     </div>
   );
 }
-
 export default function SignupPage() {
   return (
     <section className="min-h-[85vh] bg-[#f8fafc] py-8 sm:py-12 px-4 sm:px-6 flex items-center justify-center">

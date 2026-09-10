@@ -17,7 +17,6 @@ try {
 
 const categories = [
   "Banking Jobs",
-  "Government Jobs",
   "Defence Jobs",
   "Field Executive Jobs",
   "Sales Jobs",
@@ -49,9 +48,9 @@ const companySeed = {
 const jobs = [
   {
     title: "Seva Sarthi",
-    slug: "seva-sarthi-sbi-pan-india",
+    slug: "seva-sarthi-branch-support-pan-india",
     category: "Customer Service Jobs",
-    department: "SBI Branch Support",
+    department: "Branch Customer Support",
     employmentType: "Full Time",
     workplace: "Onsite",
     experience: "Minimum 1 Year",
@@ -67,14 +66,14 @@ const jobs = [
     applicationsCount: 18,
     skills: ["Communication Skills", "Customer Handling", "Basic Computer Knowledge", "Professional Behaviour"],
     responsibilities:
-      "Assist customers inside SBI branches, help with account opening and documentation, guide customers for YONO and digital banking, support senior citizens and differently-abled customers, maintain branch discipline, coordinate with branch staff, and ensure quality customer service.",
+      "Assist customers inside bank branches, help with account opening and documentation, guide customers for mobile and digital banking, support senior citizens and differently-abled customers, maintain branch discipline, coordinate with branch staff, and ensure quality customer service.",
     requirements:
       "Graduate. Minimum 1 year experience preferred. Freshers may apply as per some requirements.",
     benefits: "₹20,000 CTC per month.",
   },
   {
     title: "Team Leader",
-    slug: "team-leader-sbi-pan-india",
+    slug: "team-leader-operations-pan-india",
     category: "Team Leader Jobs",
     department: "ATM Mitra / FOS Collection / FOS Agri / Seva Sarthi",
     employmentType: "Full Time",
@@ -92,13 +91,13 @@ const jobs = [
     applicationsCount: 41,
     skills: ["Team Handling", "Reporting", "Recruitment", "Training", "Branch Coordination"],
     responsibilities:
-      "Lead field teams, achieve targets, coordinate with SBI branches, conduct reviews, recruit and train team members, ensure reporting and compliance, and improve team productivity.",
+      "Lead field teams, achieve targets, coordinate with bank branches, conduct reviews, recruit and train team members, ensure reporting and compliance, and improve team productivity.",
     requirements: "Graduate with minimum 2 years experience.",
     benefits: "₹25,000 CTC.",
   },
   {
     title: "Collection Executive",
-    slug: "collection-executive-sbi-multi-location",
+    slug: "collection-executive-multi-location",
     category: "Field Executive Jobs",
     department: "Collection",
     employmentType: "Full Time",
@@ -122,7 +121,7 @@ const jobs = [
   },
   {
     title: "ATM Mitra - Field Executive",
-    slug: "atm-mitra-field-executive-sbi-pan-india",
+    slug: "atm-mitra-field-executive-pan-india",
     category: "Field Executive Jobs",
     department: "ATM Mitra",
     employmentType: "Full Time",
@@ -140,13 +139,13 @@ const jobs = [
     applicationsCount: 22,
     skills: ["ATM Inspection", "Reporting", "Geo-tagging", "Issue Coordination"],
     responsibilities:
-      "Visit SBI ATMs, inspect ATM condition, check cleanliness, verify ATM functionality, upload reports, geo-tag photos, and coordinate issue resolution.",
+      "Visit designated ATMs, inspect ATM condition, check cleanliness, verify ATM functionality, upload reports, geo-tag photos, and coordinate issue resolution.",
     requirements: "Graduate.",
     benefits: "₹23,000 CTC.",
   },
   {
     title: "ATM Mitra - Field Supervisor",
-    slug: "atm-mitra-field-supervisor-sbi-pan-india",
+    slug: "atm-mitra-field-supervisor-pan-india",
     category: "Team Leader Jobs",
     department: "ATM Mitra",
     employmentType: "Full Time",
@@ -194,9 +193,9 @@ const jobs = [
   },
   {
     title: "Data Entry Operator",
-    slug: "data-entry-operator-indian-army-jalandhar-cantt",
-    category: "Defence Jobs",
-    department: "Indian Army Support",
+    slug: "data-entry-operator-jalandhar-cantt",
+    category: "Data Entry Jobs",
+    department: "Documentation Support",
     employmentType: "Full Time",
     workplace: "Onsite",
     experience: "Freshers Welcome",

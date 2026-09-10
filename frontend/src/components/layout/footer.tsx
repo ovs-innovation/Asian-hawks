@@ -7,7 +7,7 @@ const cols = [
     title: "For Candidates",
     links: [
       ["Jobs", "/jobs"],
-      ["Government Jobs", "/government-jobs"],
+      ["Banking Jobs", "/jobs?keyword=Bank"],
       ["Private Jobs", "/private-jobs"],
       ["Resume Builder", "/resume-builder"],
     ],
