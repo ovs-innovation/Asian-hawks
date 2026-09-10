@@ -71,6 +71,7 @@ function Arrows({ onPrev, onNext }: { onPrev: () => void; onNext: () => void }) 
   return (
     <div className="flex shrink-0 gap-2">
       <button
+        suppressHydrationWarning
         type="button"
         onClick={onPrev}
         aria-label="Previous"
@@ -79,6 +80,7 @@ function Arrows({ onPrev, onNext }: { onPrev: () => void; onNext: () => void }) 
         <ChevronLeft size={18} />
       </button>
       <button
+        suppressHydrationWarning
         type="button"
         onClick={onNext}
         aria-label="Next"
@@ -236,6 +238,7 @@ export function JobsForYou({ jobs }: { jobs: DemoJob[] }) {
         <div className="mt-4 flex gap-5 border-b border-[#e7e7f1]">
           {tabs.map((t) => (
             <button
+              suppressHydrationWarning
               key={t.id}
               type="button"
               onClick={() => setTrack(t.id)}

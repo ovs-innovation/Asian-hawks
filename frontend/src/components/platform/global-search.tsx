@@ -46,6 +46,7 @@ export function GlobalSearch({
       <div className={cn("flex flex-wrap gap-1 px-2 pb-2", isHero ? "border-b border-[var(--border)]" : "border-b border-[var(--border)]")}>
         {tabs.map(({ id, label, icon: Icon }) => (
           <button
+            suppressHydrationWarning
             key={id}
             type="button"
             onClick={() => setTab(id)}
@@ -65,6 +66,7 @@ export function GlobalSearch({
         <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3.5">
           <Search size={20} className="shrink-0 text-[var(--primary)]" />
           <input
+            suppressHydrationWarning
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search jobs, tenders, courses, exams..."
@@ -72,6 +74,7 @@ export function GlobalSearch({
           />
         </div>
         <button
+          suppressHydrationWarning
           type="submit"
           className="h-[52px] shrink-0 rounded-xl bg-[var(--primary)] px-8 text-[15px] font-bold text-white transition-colors hover:bg-[var(--primary-hover)]"
         >

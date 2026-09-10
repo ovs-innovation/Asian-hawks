@@ -86,6 +86,7 @@ export function CandidateFeedback() {
           </div>
           <div className="flex items-center gap-1.5">
             <button
+              suppressHydrationWarning
               type="button"
               onClick={() => move(-1)}
               aria-label="Previous reviews"
@@ -94,6 +95,7 @@ export function CandidateFeedback() {
               <ChevronLeft size={18} />
             </button>
             <button
+              suppressHydrationWarning
               type="button"
               onClick={() => move(1)}
               aria-label="Next reviews"

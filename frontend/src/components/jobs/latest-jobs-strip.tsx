@@ -58,6 +58,7 @@ export function ImmediateVacanciesPanel() {
           </h2>
         </div>
         <button
+          suppressHydrationWarning
           type="button"
           onClick={dismiss}
           aria-label="Close"

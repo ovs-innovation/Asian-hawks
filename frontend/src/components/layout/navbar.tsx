@@ -100,6 +100,7 @@ export function Navbar() {
                   <span className="max-w-[110px] truncate">{user.name?.split(" ")[0] || "Account"}</span>
                 </Link>
                 <button
+                  suppressHydrationWarning
                   type="button"
                   onClick={() => dispatch(logout())}
                   title="Sign out"
@@ -128,6 +129,7 @@ export function Navbar() {
         </div>
 
         <button
+          suppressHydrationWarning
           type="button"
           className="grid h-11 w-11 place-items-center rounded-lg lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}

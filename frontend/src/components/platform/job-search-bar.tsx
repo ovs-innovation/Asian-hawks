@@ -72,6 +72,7 @@ export function JobSearchBar({ className }: { className?: string }) {
         </select>
       </label>
       <button
+        suppressHydrationWarning
         type="submit"
         className="h-[48px] rounded-xl bg-[var(--cta)] px-6 text-[14px] font-bold text-white transition-colors hover:bg-[var(--cta-hover)]"
       >
