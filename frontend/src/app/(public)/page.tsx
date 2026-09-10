@@ -47,6 +47,7 @@ export default function HomePage() {
             <label className="flex min-w-0 flex-[1.6] items-center gap-3 px-5 py-3.5">
               <IconSearch className="h-[18px] w-[18px] shrink-0 text-[#8c8ca1]" />
               <input
+                suppressHydrationWarning
                 value={q.keyword}
                 onChange={(e) => setQ({ ...q, keyword: e.target.value })}
                 placeholder="Enter skills / designations / companies"
@@ -57,6 +58,7 @@ export default function HomePage() {
             <label className="relative flex min-w-0 items-center gap-2 px-5 py-3.5 sm:w-[200px] sm:shrink-0">
               <IconBriefcase className="h-[18px] w-[18px] shrink-0 text-[#8c8ca1]" />
               <select
+                suppressHydrationWarning
                 value={q.experience}
                 onChange={(e) => setQ({ ...q, experience: e.target.value })}
                 className="w-full appearance-none bg-transparent pr-6 text-[14px] text-[#1b2437] outline-none"
@@ -73,6 +75,7 @@ export default function HomePage() {
             <label className="flex min-w-0 flex-1 items-center gap-3 px-5 py-3.5">
               <IconPin className="h-[18px] w-[18px] shrink-0 text-[#8c8ca1]" />
               <input
+                suppressHydrationWarning
                 value={q.location}
                 onChange={(e) => setQ({ ...q, location: e.target.value })}
                 placeholder="Enter location"
@@ -80,6 +83,7 @@ export default function HomePage() {
               />
             </label>
             <button
+              suppressHydrationWarning
               type="submit"
               className="m-1.5 h-[54px] shrink-0 rounded-full bg-[#275df5] px-8 text-[16px] font-semibold text-white hover:bg-[#1f4ed8]"
             >
@@ -256,6 +260,7 @@ export default function HomePage() {
           </div>
           <div className="flex w-full min-w-0 max-w-md gap-2">
             <input
+              suppressHydrationWarning
               type="email"
               required
               value={email}
@@ -263,7 +268,11 @@ export default function HomePage() {
               placeholder="you@email.com"
               className="h-11 min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-white px-3 text-[14px] outline-none"
             />
-            <button type="submit" className="h-11 shrink-0 rounded-lg bg-[var(--cta)] px-4 text-[14px] font-bold text-white hover:bg-[var(--cta-hover)] sm:px-5">
+            <button
+              suppressHydrationWarning
+              type="submit"
+              className="h-11 shrink-0 rounded-lg bg-[var(--cta)] px-4 text-[14px] font-bold text-white hover:bg-[var(--cta-hover)] sm:px-5"
+            >
               Subscribe
             </button>
           </div>

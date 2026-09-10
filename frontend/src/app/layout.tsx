@@ -39,8 +39,8 @@ export const viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${inter.className} ${inter.variable} ${robotoSlab.variable} bg-[var(--bg)] text-[var(--heading)] antialiased`}>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+      <body suppressHydrationWarning className={`${inter.className} ${inter.variable} ${robotoSlab.variable} bg-[var(--bg)] text-[var(--heading)] antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>
