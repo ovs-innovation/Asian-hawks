@@ -82,9 +82,12 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex w-full max-w-[var(--max-w)] flex-col gap-3 px-5 py-5 text-[12px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Asian Hawks Manpower Services Pvt. Ltd.</p>
-          <Link href="#top" className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white" aria-label="Back to top">
-            <ArrowUp size={14} />
-          </Link>
+          <div className="flex items-center justify-between gap-4 sm:justify-end">
+            <p>Developed by Vastora Tech</p>
+            <Link href="#top" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-white" aria-label="Back to top">
+              <ArrowUp size={14} />
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
